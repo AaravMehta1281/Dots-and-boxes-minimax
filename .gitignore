@@ -1,0 +1,15 @@
+# Compiled class files
+bin/
+*.class
+
+# Eclipse
+.metadata/
+.settings/
+
+# macOS
+.DS_Store
+
+# IDE
+.idea/
+*.iml
+.vscode/
