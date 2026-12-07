@@ -25,7 +25,7 @@ public final class TestMain {
     static boolean slow;
 
     static final Class<?>[] CLASSES = {
-            GeometryTest.class, CaptureRuleTest.class, OracleTest.class, RootValueTest.class, AbortSafetyTest.class,
+            GeometryTest.class, CaptureRuleTest.class, EndgameTest.class, OracleTest.class, RootValueTest.class, AbortSafetyTest.class,
     };
 
     public static void main(String[] args) throws Exception {
