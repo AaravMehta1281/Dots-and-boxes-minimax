@@ -33,6 +33,21 @@ final class AbortSafetyTest {
         }
     }
 
+    static void testHardCapGivesFallback() {
+        AiPlayer ai = new AiPlayer(new Board(3, 4), 1, false); // 1 ms cap, no opening table
+        Decision d = ai.decide(0, () -> false);
+        eq(Decision.Source.FALLBACK, d.source(), "source");
+        check(!d.proven(), "fallback is unproven");
+        check(d.edge() >= 0 && d.edge() < ai.board.E, "legal edge");
+        check(d.value() == null, "no value for fallback");
+    }
+
+    static void testCancelGivesFallback() {
+        AiPlayer ai = new AiPlayer(new Board(3, 4), AiPlayer.DEFAULT_HARD_CAP_MS, false);
+        Decision d = ai.decide(0, () -> true);
+        eq(Decision.Source.FALLBACK, d.source(), "cancelled search falls back");
+    }
+
     static long randomPos(Random rnd, Board b, int edges) {
         long S = 0;
         for (int j = 0; j < edges; j++) S |= 1L << rnd.nextInt(b.E);
