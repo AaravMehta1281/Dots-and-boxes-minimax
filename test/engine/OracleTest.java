@@ -13,6 +13,8 @@ final class OracleTest {
 
     static void testOracleShortcutOff() { run(false); }
 
+    static void testOracleShortcutOn() { run(true); }
+
     private static void run(boolean shortcut) {
         long hits = 0;
         int checked = 0;
