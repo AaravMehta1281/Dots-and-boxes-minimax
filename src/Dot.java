@@ -1,32 +1,29 @@
 import java.awt.Color;
 import java.awt.Graphics;
 
+/** A grid point: its grid position and pixel centre. Adjacency comes from Board, never from pixels. */
 public class Dot {
-    int x, y, radius, size=10;
-    Color c = Color.black;
+    static final int CLICK_RADIUS = 10;
+    static final int SIZE = 10;
 
-    public Dot(int x, int y, int r) {
+    final int row, col; // grid
+    final int x, y;     // pixel centre
+    Color color = Color.BLACK;
+
+    public Dot(int row, int col, int x, int y) {
+        this.row = row;
+        this.col = col;
         this.x = x;
         this.y = y;
-        this.radius = r;
     }
-    
+
     public boolean isClicked(int mouseX, int mouseY) {
-        int dx = mouseX - x;
-        int dy = mouseY - y;
-        return dx * dx + dy * dy <= radius * radius; //just checks if its touching
+        int dx = mouseX - x, dy = mouseY - y;
+        return dx * dx + dy * dy <= CLICK_RADIUS * CLICK_RADIUS;
     }
-    
-    public boolean canMakeLine(Dot d2) {
-    	return ((Math.abs(x-d2.x)==100&&y==d2.y)  || (x==d2.x&&Math.abs(y-d2.y)==100));
-    }
-    
-    public boolean equals(Dot other) {
-    	return this.x==other.x && this.y==other.y;
-    }
-    
+
     public void draw(Graphics g) {
-    	g.setColor(c);
-    	g.fillOval(x-size/2, y-size/2, radius, radius);
+        g.setColor(color);
+        g.fillOval(x - SIZE / 2, y - SIZE / 2, SIZE, SIZE);
     }
 }
