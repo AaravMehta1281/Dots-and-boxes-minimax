@@ -8,14 +8,10 @@ You are **Blue**, the AI is **Red**. Draw a line by clicking two adjacent dots (
 first dot again to cancel). Completing the fourth side of a box claims it and you move
 again. Nobody is ever forced to take a box. Most boxes wins.
 
-## Demo
+![Gameplay demo: two games on the 4 × 4 dot board, an AI win 7–2 and then a 5–4 win for the player](demo.gif)
 
-[![Two games on the 4 × 4 dot board (click to play the video)](docs/demo-thumbnail.png)](docs/demo.mp4)
-
-[Watch the demo](docs/demo.mp4) (90 s). It shows two games on the 4 × 4 dot board:
-- **You start:** the AI wins 7–2.
-- **The AI starts:** you win 5–4. On this board the first player loses with perfect play.
-  Once the status line said "you win by 1", the AI couldn't do better than that.
+*Demo: on the 4 × 4 dot board, the AI wins 7–2 when you start; when the AI starts, you win 5–4
+(on this board the first player loses with perfect play).*
 
 ## Running
 
